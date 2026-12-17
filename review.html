@@ -1,0 +1,122 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>辨词 · 错词复习</title>
+<style>body{background:#edf3ef;color:#143c38;font:16px/1.7 system-ui;margin:7vh auto;padding:20px;max-width:640px}header,footer{color:#486861;font-size:14px}main{background:white;border-radius:24px;padding:7%;margin:24px 0;box-shadow:0 14px 50px #1244320b}h2{font: bold 29px/1.45 Georgia,serif}button{cursor:pointer;background:#116956;color:white;border:none;padding:14px 20px;margin:6px;border-radius:12px;font-size:17px}button:hover{background:#18433e}b{color:#ae531e}progress{width:100%;accent-color:#116956}</style>
+<nav style="display:flex;justify-content:space-between;margin-bottom:24px"><a style="color:#235644" href="index.html">于家浩 · 主页</a><a style="color:#235644" href="apps.html">所有工具 ↗</a></nav><header>辨词　 /　 英语学习工具 · 独立概念原型</header><main id="box"></main><footer>演示使用预设例句与模拟错词记录。日期仅用于展示复习计划，刷新即重置。<p><a href="index.html#g20">查看产品设计思路 ↗</a></p></footer>
+<script>
+// Calendar-day helpers. Days are "YYYY-MM-DD" strings, computed in UTC so
+// daylight-saving changes and time zones never shift a review by a day.
+
+const DAY_MS = 86_400_000;
+const RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** Parse "YYYY-MM-DD" to a UTC timestamp, throwing on anything else. */
+function parse(day) {
+  const m = typeof day === "string" && RE.exec(day);
+  if (!m) throw new TypeError(`Expected a "YYYY-MM-DD" day, got ${JSON.stringify(day)}`);
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  if (toDay(new Date(t), { utc: true }) !== day) throw new RangeError(`Not a real calendar day: ${day}`);
+  return t;
+}
+
+/**
+ * A Date (local calendar day by default) or "YYYY-MM-DD" string -> "YYYY-MM-DD".
+ * Pass { utc: true } to use the UTC calendar day of a Date.
+ */
+function toDay(d = new Date(), { utc = false } = {}) {
+  if (typeof d === "string") { parse(d); return d; }
+  const y = utc ? d.getUTCFullYear() : d.getFullYear();
+  const m = (utc ? d.getUTCMonth() : d.getMonth()) + 1;
+  const day = utc ? d.getUTCDate() : d.getDate();
+  return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function addDays(day, n) {
+  return toDay(new Date(parse(day) + n * DAY_MS), { utc: true });
+}
+
+/** Whole days from a to b (positive when b is later). */
+function daysBetween(a, b) {
+  return Math.round((parse(b) - parse(a)) / DAY_MS);
+}
+// Leitner boxes: a right answer moves a card up one box, a wrong answer sends
+// it back to the first box. Each box has a fixed review interval.
+// The default intervals are short (1, 2, 4, 8 days) because they suit study
+// toward a test a few weeks away; pass longer ones for long-term retention.
+
+
+const LEITNER_DEFAULTS = Object.freeze({
+  /** Days until the next review for box 0, 1, 2, ... */
+  intervals: Object.freeze([1, 2, 4, 8]),
+  /** Days until a missed card comes back. */
+  missedInterval: 1,
+});
+
+/** A new card. Box -1 means "not answered yet". */
+function createLeitnerCard(today) {
+  return { box: -1, due: today ? toDay(today) : null, lapses: 0, lastReview: null };
+}
+
+/**
+ * @param {object} card
+ * @param {boolean} correct
+ * @param {string} today "YYYY-MM-DD"
+ * @param {{ intervals?: number[], missedInterval?: number }} [opts]
+ */
+function reviewLeitner(card, correct, today, opts = {}) {
+  const o = { ...LEITNER_DEFAULTS, ...opts };
+  if (!Array.isArray(o.intervals) || o.intervals.length === 0 || !o.intervals.every((n) => Number.isInteger(n) && n > 0)) {
+    throw new RangeError("intervals must be a non-empty array of positive integers");
+  }
+  const day = toDay(today);
+  const last = o.intervals.length - 1;
+  if (correct) {
+    const box = Math.min(card.box + 1, last);
+    return { ...card, box, due: addDays(day, o.intervals[box]), lastReview: day };
+  }
+  return { ...card, box: 0, lapses: (card.lapses ?? 0) + (card.box > 0 ? 1 : 0), due: addDays(day, o.missedInterval), lastReview: day };
+}
+const data=[
+['The new policy aims to boost ___ growth.','Taking the bus is more ___ than driving.','economic','economical','economic 指经济方面的，economical 强调省钱。'],
+['Can I ___ your pen for a minute?','Could you ___ me your pen?','borrow','lend','borrow 是借入，lend 是借出。看清主语是谁。'],
+['The weather can ___ your mood.','The medicine had an immediate ___.','affect','effect','这里 can 后用动词 affect，形容词 immediate 后用名词 effect。']]
+let i,wrong,retest,score,fixed,plan,locked
+const panel=document.getElementById('box')
+function start(){i=score=fixed=0;wrong=[];plan=[];retest=false;show()}
+function show(){
+if(!retest&&i===3&&wrong.length){retest=true;i=0}
+if(i===(retest?wrong.length:3)){
+panel.innerHTML='<h1>本轮复习完成</h1>首轮答对 '+score+' / 3　'+(wrong.length?'换句复测答对 '+fixed+' / '+wrong.length:'全部答对')+'<h3>下次复习计划</h3>'+plan.join('<br>')+'<p>首轮出错的词明天再练，答对的词两天后复习。</p><button onclick="start()">重新体验</button>';return}
+locked=false
+let n=retest?wrong[i]:i,d=data[n],a=[d[2],d[3]]
+if(n%2)a.reverse()
+panel.innerHTML=(retest?'换句复测':'今日错词')+'　'+(i+1)+' / '+(retest?wrong.length:3)+'<progress value="'+i+'" max="'+(retest?wrong.length:3)+'"></progress><h2>'+d[+retest]+'</h2>'+a.map(w=>'<button onclick="pick(this.textContent)">'+w+'</button>').join('')}
+function pick(w){
+if(locked)return;locked=true
+let n=retest?wrong[i]:i,d=data[n],answer=d[2+Number(retest)],ok=w===answer
+if(retest)fixed+=Number(ok)
+else{if(!ok)wrong.push(n);score+=Number(ok);plan.push(d[2]+' / '+d[3]+'　'+reviewLeitner({box:0},ok,toDay()).due)}
+panel.innerHTML='<b>'+(ok?'答对了':'你选了 '+w+'，正确答案是 '+answer)+'</b><h2>'+d[+retest].replace('___',answer)+'</h2><p>'+d[4]+'</p><button onclick="i++;show()">继续 →</button>'}
+start()
+</script></html>
+<!-- https://github.com/jackships/spaced-repetition-lite
+MIT License
+
+Copyright (c) 2026 Jack Ships
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->

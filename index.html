@@ -1,0 +1,904 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>于家浩 · 空间与产品</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f6f0;color:#102944;font:16px/1.8 Arial,"Microsoft Yahei",sans-serif}main,article,nav{width:min(90%,1180px);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}nav{height:84px;border-bottom:1px solid #bbc3c8}nav strong{margin-right:auto;font:900 23px Arial;letter-spacing:-1px}a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover,summary:hover{color:#e85519}button,.cta{background:#102944;color:white;border:none;padding:13px 21px;font-weight:bold}button:hover,.cta:hover{background:#e85519;color:white}header,.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}header{align-items:center;padding:46px 0 68px}h1{font-size:clamp(56px,7.9vw,118px);line-height:1.06;letter-spacing:-.055em;margin:26px 0}em{font-style:normal;color:#f35c21}small{font:bold 13px monospace;letter-spacing:1.5px;color:#bc420e}p{max-width:660px;color:#455769}header p{margin-bottom:36px}img{width:100%;display:block;object-fit:cover}.portrait{position:relative;overflow:hidden;aspect-ratio:1/1.04}.portrait img{height:100%;object-position:60% 0;transform:scale(1.24);transform-origin:60% top}.portrait:after{content:"JH  /  01";position:absolute;bottom:0;left:0;background:#fc6026;color:white;padding:8px 18px;font:bold 16px monospace}section,footer,article{border-top:1px solid #a7b4bb;padding:52px 0}h2{font-size:clamp(30px,4vw,58px);letter-spacing:-.05em;line-height:1.25;margin:10px 0 30px}h3{margin:10px 0;font-size:23px}.card img{aspect-ratio:1.65;object-position:top;transition:.3s}.card:hover img{transform:translateY(-5px)}details{border-bottom:1px solid #bac4c8;padding:18px 0}summary{cursor:pointer;font-weight:bold;font-size:20px}.lab{background:#102944;color:white;padding:30px}.lab p{color:#ced8e4}.lab small{color:#ff9969}.lab button{background:#e95519}textarea{width:100%;padding:14px;font:inherit;margin:8px 0}output{display:block;white-space:pre-line;margin-top:14px}.life{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.life img{aspect-ratio:4/5}.sheet{cursor:zoom-in;height:auto;aspect-ratio:auto 1.43}figure{margin:36px 0 66px}figcaption{margin:14px 0}dialog{background:#091729;color:white;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none}body:has(dialog[open]){overflow:hidden}#stage{height:calc(100% - 65px);overflow:auto}#stage img{height:100%;object-fit:contain;cursor:zoom-in}#stage.big img{width:max(180%,1800px);height:auto;cursor:zoom-out}dialog .row{height:65px;justify-content:center;gap:4px}dialog button{padding:10px}article a{display:inline-block;margin:12px 12px 12px 0;border-bottom:1px solid} [hidden]{display:none!important}
+@media(max-width:720px){header,.grid{grid-template-columns:1fr}nav{font-size:13px;gap:12px;height:68px}header{padding:30px 0}.portrait{aspect-ratio:1.14}.life{grid-template-columns:1fr 1fr}section{padding:32px 0}.lab{padding:18px}h3{font-size:19px}footer{flex-wrap:wrap}}
+</style>
+<style>
+body{overflow:hidden;background:#18130f;color:#292723}#room{position:fixed;left:50%;top:50%;width:max(100vw,150dvh);aspect-ratio:1.5;transform:translate(-50%,-50%);background:center/cover url(media/desk.png);transition:.85s cubic-bezier(.22,.76,.2,1)}
+.focus #room{width:min(214vw,407dvh);transform:translate(-50%,-46.4%)}
+#screen{position:absolute;inset:29.8% 27.6% 37.1%;container-type:inline-size;background:#111b20;overflow:clip;color:#fff;cursor:zoom-in}
+.focus #screen{cursor:auto}
+#bar{display:flex;align-items:center;gap:1.6cqw;background:#090f12;padding:0 1.3cqw;font:1.18cqw/2.65cqw Arial;position:relative;z-index:2}#bar time{margin-left:auto}
+#note{position:absolute;top:9%;left:3%;width:23%;font:1.25cqw/1.5 Arial}#note div{background:#fcf5e7;color:#332c24;border-radius:.65cqw;padding:1.1cqw;margin-bottom:.8cqw;box-shadow:0 .2cqw 1cqw #0004}
+#note img{width:9cqw;height:9cqw;margin:0 auto .65cqw;object-position:60% top;border-radius:.3cqw}
+#note a{display:inline-block;background:#e7decd;border-radius:.4cqw;padding:.2cqw .8cqw;margin-top:.5cqw}
+#logo{position:absolute;left:52%;top:51%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#logo i{display:inline-block;width:8cqw;height:19cqw;border-radius:6cqw;margin:0 -1.83cqw;background:var(--c);box-shadow:inset 1cqw 0 2cqw #fff2,1cqw 0 1cqw #0002;position:relative}
+#logo b{display:block;letter-spacing:.9cqw;font:900 2.9cqw Arial;letter-spacing:.8cqw;margin-top:1cqw}
+#folders{position:absolute;right:4%;top:7%;height:91%;display:grid;width:15%;align-items:center;text-align:center;font:1.3cqw Arial}
+.icon{display:block;position:relative;width:7.4cqw;height:5.4cqw;background:var(--c);margin:1.7cqw auto .7cqw;border-radius:.4cqw;transition:.2s}.icon:before,.icon:after{content:'';position:absolute;background:inherit;left:0;right:0;bottom:0;height:70%;border-radius:.4cqw;box-shadow:inset 0 .15cqw .1cqw #fff7;filter:brightness(1.12)}.icon:before{top:-.6cqw;width:45%;height:1cqw}.icon img{position:absolute;left:8%;bottom:24%;width:86%;height:105%;border:.18cqw solid white;transform:rotate(-8deg)}a:hover .icon{transform:translateY(-.4cqw) scale(1.1)}
+#enter{position:fixed;bottom:3%;left:50%;transform:translateX(-50%);background:#15110cd9;border:1px solid #fff5;border-radius:40px;color:#fff;padding:7px 22px;white-space:nowrap;font-size:14px}
+#finder{position:absolute;inset:7% 4% 3%;background:#fff;color:#282522;border-radius:1cqw;box-shadow:0 1cqw 5cqw #0008;display:grid;grid-template:3.4cqw 1fr / 18% 1fr;overflow:hidden;font:1.35cqw/1.7 Arial;z-index:3}
+#finder.full{inset:0}#head{grid-column:1/-1;text-align:center;background:#f6f5f3;line-height:3.4cqw}#dots{position:absolute;left:1.2cqw;display:flex;gap:.6cqw;top:1.1cqw}#dots a{width:1.2cqw;height:1.2cqw;border-radius:50%;background:#ff6058}#dots a+a{background:#ffbd44}#dots a:last-child{background:#28c841}
+aside{background:#efefef;padding:1.6cqw 1cqw;color:#888}aside a{display:block;padding:.4cqw .8cqw;color:#333;border-radius:.4cqw}aside a.active{background:#dbdada}
+#pane{overflow:auto;padding:2cqw;scrollbar-width:thin}main,article{width:100%}section,article{border:0;padding:0 0 2cqw}h2{font-size:2.3cqw;margin:1cqw 0}h3,summary{font-size:1.55cqw}small{font-size:1.2cqw}.grid{gap:1.6cqw}.lab{padding:1.4cqw}#pane p{max-width:none}.life{grid-template-columns:1fr 1fr}.life img{aspect-ratio:1.25}.life img:hover{object-fit:contain}.iconlist{display:flex;justify-content:center;gap:6cqw;padding-top:3cqw;text-align:center}.iconlist .icon{width:10cqw;height:7cqw;margin-bottom:1.5cqw}
+@media(max-aspect-ratio:1/1){#room{width:190vw;top:48%;background-color:black}body{background:linear-gradient(#39220e,#130f0b)}.focus #room{width:100vw;height:100dvh;top:0;transform:translateX(-50%)}.focus #screen{inset:0}.focus #bar{font:2.9cqw/10cqw Arial}.focus time{display:none}.focus #note{font:3.3cqw/1.5 Arial;top:10%;width:57%}.focus #note div{padding:3cqw}.focus #note img{width:24cqw;height:24cqw}.focus #folders{width:28%;font-size:3.3cqw;height:74%}.focus .icon{width:16cqw;height:12cqw;margin-bottom:2cqw}.focus #logo{top:77%;left:32%;transform:translate(-50%,-50%) scale(1.35)}.focus #finder{inset:0;grid-template:12cqw 12cqw 1fr / 100%;font-size:3.6cqw}#head{line-height:12cqw}#dots{top:4cqw;gap:2cqw}#dots a{width:4cqw;height:4cqw}aside{display:flex;font-size:0;justify-content:space-around}aside a{font-size:3.4cqw}#pane{padding:4cqw}h2{font-size:6cqw}h3,summary{font-size:4cqw}small{font-size:3cqw}.grid{grid-template-columns:1fr}.lab{padding:4cqw}}
+</style>
+<style>#room{container-type:inline-size}#clock{position:absolute;left:66.65%;top:68.2%;transform:translate(-50%,-50%);color:#fff1d4;font:1.78cqw Consolas,monospace;letter-spacing:.1cqw;text-shadow:0 0 .5cqw #ffa562}.focus #enter{bottom:0;font-size:12px;padding:2px 14px}#bar{cursor:pointer}#finder #pane{min-height:0}#about{display:none}@media(max-aspect-ratio:1/1){.focus #clock{display:none}.focus #finder{bottom:28px}#screen{transition:inset .6s}}</style><style>
+.cases{margin:2cqw auto 1cqw;border-top:1px solid #d8e2d9}.cases a{display:grid;grid-template-columns:1fr 1.6fr;gap:.3em;padding:1em .5em;border-bottom:1px solid #d8e2d9}.cases span{color:#576862;text-align:right;font-size:.88em}.cases a div{grid-column:1/-1;font-size:.96em}.cases a:hover{background:#fff9}
+.story{max-width:740px;margin:1em auto 3em;color:#183d32}.story small{display:block;line-height:1.7;letter-spacing:.04em}.story h2{margin:.4em 0}.story p{max-width:none!important;margin:.4em 0;line-height:1.9;color:#394d48}.links{display:flex;flex-wrap:wrap;gap:.6em;margin:1.3em 0}.links a{border-radius:.45em;background:#204f41;color:white;padding:.48em .95em;font-size:.9em}.links a:hover{background:#975333}.step{border-top:1px solid #d9e2db;padding:1em 0;display:grid;grid-template-columns:2.5em 1fr}.step b{font:1em/2 Georgia;color:#936041}.step h3{margin:0}.story,.cases,.links{font-size:clamp(15px,1.34cqw,19px)}
+@media(max-width:700px){.cases a{display:block}.cases span{display:block;text-align:left}.story h2{font-size:22px}.step h3{font-size:17px}.story small{font-size:12px}.iconlist{flex-wrap:wrap}}
+</style><style>
+#reading{position:sticky;top:-2cqw;z-index:5;background:#fffffffa;border-bottom:1px solid #dbe5de;display:flex;justify-content:space-between;align-items:center;gap:6px;margin:-2cqw -2cqw 1.4cqw;padding:.8cqw 2cqw;font:500 clamp(13px,1.18cqw,16px)/1.5 Arial;color:#325047}
+#reading div{display:flex;border-radius:10px;background:#e9eeea;padding:3px;flex:none}
+#reading button{font:inherit;padding:.36em 1.05em;border-radius:8px;color:#40594f;background:transparent;white-space:nowrap}
+#reading button[aria-pressed=true]{background:#1d5042;color:#fff;box-shadow:0 1px 4px #143c3620}
+#reading button:focus-visible{outline:2px solid #bd7238;outline-offset:1px}
+#reading button:hover:not([aria-pressed=true]){background:#f7faf7}
+#reading a{color:inherit}#reading a:hover{color:#ac5628}
+#pane:has(.iconlist) #reading{background:#f7faf5f7}
+#pane{scroll-padding-top:64px;overflow-anchor:none}
+#pane .story{margin-top:1.35em}
+#pane .story h2{font-size:clamp(21px,2.45cqw,34px);line-height:1.35;letter-spacing:-.03em}
+#pane .story h3{font-size:clamp(16px,1.52cqw,21px)}
+#pane .story small{font-size:clamp(12px,1.12cqw,16px)}
+#pane .step{scroll-margin-top:1em}
+#pane .iconlist{padding-top:2.3cqw}
+#pane .story p{line-height:1.8}
+#pane .story>p{font-size:1.02em;color:#2c4741}
+#pane .cases b{color:#164c3e}
+#pane .cases a div{color:#566a63}
+#pane .step b{font-variant-numeric:tabular-nums}
+#pane .story .links{margin:1em 0 1.5em}
+#pane .story [aria-pressed=true]{outline:2px solid #bb7644;outline-offset:1px}
+#pane .story a:focus-visible{outline:2px solid #bb7644;outline-offset:3px}
+@media(max-aspect-ratio:1/1){#reading{top:-4cqw;margin:-4cqw -4cqw 3cqw;padding:2.8cqw 4cqw}#reading button{padding:.5em .7em}#pane .iconlist{padding-top:5cqw}.cases a span{display:block}.step{grid-template-columns:2em 1fr}}
+</style>
+<div id="room"><canvas id="smoke" width="400" height="512"></canvas><div id="screen"><div id="bar"><a href="#" id="back">◈　桌面</a><time></time></div>
+<div id="note"><div><img src="media/5823.jpg" alt="于家浩"><b>你好 👋，我是于家浩</b><br>广西大学建筑学硕士在读<br>本科读城乡规划，现在做 AI 产品原型。喜欢研究一座城，也喜欢在健身房里数完最后一组。<br>正在寻找产品经理实习机会。</div><div><b>联系我</b><br><a href="tel:+8618222177619">18222177619</a><br><a href="mailto:18222177619@163.com">18222177619@163.com</a><br><a href="resume.pdf" download>↓ 下载我的简历</a> <a href="apps.html">小工具 ↗</a></div></div>
+<style>
+@font-face{font-family:Verse;src:url(media/verse.ttf)}
+#screen{background:linear-gradient(90deg,#07170e42,transparent 37%,#08190b40 68%,#07150652),url(media/lake.png) center/cover}
+#bar{background:#0b170fb0;backdrop-filter:blur(8px)}
+#note div{color:#fffdf3;background:#0a1c1259;border:1px solid #ffffff42;backdrop-filter:blur(.9cqw);text-shadow:0 1px 3px #0008}
+#note a{background:#ffffff29;color:white;border:1px solid #fff4}
+#verse{position:absolute;left:63%;top:45%;transform:translate(-50%,-50%);display:flex;flex-direction:row-reverse;gap:1.2cqw;color:#fffbe5;font:3.6cqw/1 Verse,KaiTi,serif;text-shadow:0 2px 6px #102315,0 0 1.5cqw #081b09;pointer-events:none}
+#verse span{writing-mode:vertical-rl;letter-spacing:.42cqw}
+#verse span+span{margin-top:4cqw}
+#verse strong{align-self:flex-end;writing-mode:vertical-rl;font:1.08cqw/1.2 KaiTi,serif;background:#992e1e;color:#ffeaca;box-shadow:0 0 0 1px #aa3722;border:1px solid #ffd7ad;padding:.2cqw;border-radius:.25cqw;transform:rotate(-4deg)}
+#folders a{text-shadow:0 1px 4px #000,0 0 6px #000;font-weight:600}
+.icon,.iconlist .icon{background:none;border-radius:0;filter:drop-shadow(0 .3cqw .4cqw #0003);margin-top:1.2cqw}
+.icon:before,.icon:after{position:absolute;inset:0;width:100%;height:100%;border-radius:0;clip-path:url(#folderclip);background:linear-gradient(145deg,#ffffff88,#fff1 60%),color-mix(in srgb,var(--c) 52%,transparent);filter:none;box-shadow:none}
+.icon:before{inset:-10% 4% 10%;width:92%}
+.icon:after{top:31%;height:69%;background:linear-gradient(145deg,#ffffff6b,#ffffff1c 58%,#fff7),linear-gradient(0deg,color-mix(in srgb,var(--c) 90%,transparent),transparent);backdrop-filter:blur(.105cqw)}
+.icon img,.icon .glyph{position:absolute;left:23%;width:54%;height:74%;top:-8%;border-radius:20%;transform:rotate(-9deg);border:0;background:white;object-fit:contain;transition:.3s;box-shadow:0 .15cqw .3cqw #0003}
+.icon img.seal{border-radius:50%;padding:2%}
+.icon .glyph{display:grid;place-items:center;color:#324437;font:700 2.8cqw Arial;text-shadow:none}
+.icon svg{position:absolute;inset:31% 0 0;width:100%;height:69%;z-index:1}
+a:hover .icon img,a:hover .icon .glyph{transform:translateY(-20%) rotate(3deg)}
+.iconlist{padding-top:5cqw}#pane:has(.iconlist){background:linear-gradient(145deg,#f3f5eb,#dfeae6)}
+@media(max-aspect-ratio:1/1){.focus #verse{top:75%;left:30%;font-size:min(7cqw,2.9dvh);gap:3cqw}.focus #verse strong{font-size:2.6cqw}.focus #note img{width:min(24cqw,12dvh);height:min(24cqw,12dvh)}.focus #note div{font-size:min(3.3cqw,1.85dvh);padding:1.5dvh}.focus #note{top:9%}.focus .icon .glyph{font-size:5cqw}.focus #screen{background-position:46% center}}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs><path id="tabShape" d="M.09 .01H.32Q.37 .01 .4 .08L.43 .14Q.45 .19 .52 .19H.91Q.99 .19 .99 .33V.86Q.99 .99 .9 .99H.1Q.01 .99 .01 .86V.15Q.01 .01 .09 .01Z"/><clipPath id="folderclip" clipPathUnits="objectBoundingBox"><use href="#tabShape"/></clipPath></defs></svg>
+<div id="verse"><span>书山有路勤为径</span><span>学海无涯苦作舟</span><strong>家浩</strong></div>
+<div id="folders"></div>
+<div id="finder" hidden><div id="head"><div id="dots"><a href="#desk" title="关闭"></a><a href="#desk" title="最小化"></a><a href="#" id="expand" title="最大化"></a></div><span></span></div><aside>收藏</aside><div id="pane">
+<div id="reading" hidden><span id="crumb"></span><div role="group" aria-label="阅读版本"><button type="button" aria-pressed="true" onclick="setReading(0)">产品经理版</button><button type="button" aria-pressed="false" onclick="setReading(1)">通俗版</button></div></div>
+<div id="groups"></div>
+
+<main><section id="works"><small>01　/　SPATIAL DESIGN</small><h2>从街区到村庄</h2><div id="cards" class="grid"></div></section>
+<section id="product"><small>02　/　PRODUCT</small><h2>把问题做成原型</h2>
+<details open><summary>月塘村　/　规划决策支持</summary><p>规划师在初筛用地时，需要知道判断依据来自哪条政策。我把政策检索、用地评分和汇报初稿串在一起。模型先列出处，材料不足就暂停回答，选址结果交给人复核。</p><p>验证方案重点关注引用准确性、回答可用性和检索耗时。</p><a href="#p4">查看村庄规划图纸 ↗</a></details>
+<details><summary>从测评报告到第一次练习</summary><p>我把测评过程拆成答题、查看报告、开始练习三个环节。答题页用进度和预计耗时帮助用户安排时间，退出后保留断点。报告按词汇、语法、长难句、阅读理解和翻译展示薄弱项，提供对应的练习入口。</p><h3>以易混词为例</h3><p>在练习原型中，答错后先看词义辨析，再换一个句子复测。这样可以区分记住原题和理解词义。</p><h3>如何判断方案有效</h3><p>用测评完成率观察流程是否顺畅，用报告到首次练习的转化率评估推荐入口，再看换句复测正确率。这些是拟跟踪的指标。</p></details></section>
+<section><small>03　/　AI LAB</small><h2>两个日常实验</h2><p>AI 产品概念验证 · 当前用本地规则演示交互，输入只留在本页，未连接大模型。</p><div class="grid">
+<div class="lab"><small>01　/　SET LOG</small><h3>健身日志助手</h3>每行记录一个动作，按重量、次数、组数填写。<textarea id="sets" aria-label="训练记录" rows="3">卧推 50kg 8次 4组
+划船 40kg 10次 3组</textarea><button id="calc">整理训练记录 ↗</button><output id="log"></output></div>
+<div class="lab"><small>02　/　PLAN REVIEW</small><h3>规划评图智能体 · 概念版</h3>输入场地问题，生成下一轮评图的核查清单。<textarea id="brief" aria-label="规划问题" rows="3">车站出口到沿河公园的步行路线不连续</textarea><button id="review">生成评图问题 ↗</button><output id="list"></output></div></div></section>
+<section id="about"><small>04　/　BACKGROUND</small><h2>我的经历</h2><div class="grid"><div><b>2026 — 2029（预计）　广西大学</b><p>建筑学硕士在读 · 校级二等奖学金，郑皆连院士宣讲团主持人。</p><b>2020 — 2025　南昌大学</b><p>城乡规划本科 · 国土空间规划全国大赛一等奖、挑战杯省级一等奖、蓝桥杯视觉艺术设计大赛省级二等奖、东方设计师大赛金奖。</p></div><div><b>2026.06 — 09　扇贝考研 · AI 产品实习生</b><p>在英语测评里，我关注两个容易让人停下来的时刻。答到一半被打断，回来后能不能接着做？看完测评报告，能不能马上开始第一组练习？</p><b>2026.04 — 06　杭州萤石网络</b><p>参与视觉算法数据准备与测评。遇到争议样本时，对照原图和标注规范，与质检、算法同事确认分类依据。</p><b>2025.03 — 08　广东省规划院</b><p>跟进宜丰县国土空间规划，梳理县乡部门的资料需求，逐版核对审查意见是否落实。</p></div></div></section>
+<section id="life"><small>05　/　OFF DUTY</small><h2>训练之外，出去走走。</h2><p>喜欢健身，也喜欢山上的日落、冬天的冰面和朋友们在海边的剪影。</p><div class="life"><img src="media/a525.jpg" alt="山间落日"><img src="media/e459.jpg" style="object-position:80%" alt="冰面"><img src="media/11ee.jpg" alt="海边剪影"><img src="media/0a9b.jpg" alt="夜景"></div></section></main>
+<article hidden></article></div></div></div><div id="clock"></div></div><a id="enter" href="#desk"></a><dialog><div id="stage"><img id="large" alt="图纸预览"></div><div class="row"><button id="prev">← 上张</button><span id="count"></span><button id="next">下张 →</button><button id="zoom">缩放</button><button id="quit">关闭</button></div></dialog>
+<script>
+const projects=[
+['南昌东站 · 站前街区','列车抵达之后，人怎么走进城市？从车站周边的人群和街区尺度入手，把到达、步行与停留放在同一条路径上观察。最后一张把 AR 场景叠加到街道中，讨论数字信息怎样参与空间体验。','街区鸟瞰与 AR 场景|基地背景与人群需求|街区结构与功能组织|街道视角与互动场景'],
+['凤凰洲 · 城市设计','这一组从城市尺度逐步走到建筑之间。先看道路怎样划分街坊，再沿着绿地与街道寻找连续的公共空间。对照总平面和街道剖面，可以读出建筑高度与街道宽度怎样改变行走感受。','街区整体鸟瞰|区位与场地条件|设计推演与街道剖面|总平面与开放空间|建筑体量与节点透视'],
+['控制性详细规划','同一片街区，换成用地、强度和高度三种视角，会看到不同的边界。先从现状图辨认约束，再用地块编号对照用地表，最后将各项控制图并排阅读，理解空间设想如何变成地块指标。','城市天际线|现状研判与空间结构|用地布局与地块指标|开发强度与分项控制|城市景观参考照片'],
+['国土空间规划','这组图从区域条件和数据分析开始，逐步缩小到具体的用地安排。阅读时可以沿着同一片区域，在评价图、空间分区和最终布局之间来回对照，追踪不同约束如何影响规划选择。','地域意象与整体构思|区域背景与资源分布|现状数据与分类分析|综合评价与空间格局|分区关系与发展方向|数据对比与专题研判|空间结构与指标汇总|用地布局与实施安排'],
+['月塘村 · 村庄规划','从村域关系进入村民日常使用的巷道和院落。先看五张正图里的村庄结构、道路和公共节点，再翻作品册，观察总体布局如何落到建筑、景观与细部。产品实验里的政策检索和用地初筛，也来自这一类规划任务。','村庄概况与现状调研|空间布局与道路系统|村庄鸟瞰与公共节点|街巷空间与场景设计|建筑细部与景观策略|作品册扉页|村庄印象与场地阅读|现状调查与问题整理|用地关系与空间推演|总体布局与节点拆解|村庄鸟瞰与设计细节|建筑与植物配置|整体效果与场景展示']
+]
+const $=s=>document.querySelector(s),src=n=>'media/'+n+'.jpg',files=projects.map((p,i)=>p[2].split('|').map((_,j)=>i===4?(j<5?'extra'+(23+j):'5-'+(j-4)):i===2&&j===4?'extra14':(i+1)+'-'+(j+1)))
+$('#cards').innerHTML=projects.map(([title],i)=>'<a class="card" href="#p'+i+'"><img loading="lazy" src="'+src(files[i][0])+'" alt="'+title+'"><div class="row"><h3>'+title+' ↗</h3><small>'+files[i].length+' 张</small></div></a>').join('')
+let id,k;const a=$('article'),d=$('dialog')
+const menus=['教育经历','实习经历','项目经历','了解更多'],colors=['#efa582','#8bc3d1','#e6ba72','#9ebdae'],pics=['2-1','3-1','1-1','a525']
+function folder(i,text,link){
+const badges={g0:'25119833.png',g1:'shan.png',g00:'22864185.png',g01:'25119833.png',g10:'shan.png',g11:'ez.ico'}
+const glyph={g12:'⌖',g20:'Aa',g22:'AI',g23:'VLM',g31:'KG'}
+let badge=badges[link],asset=badge?'media/'+badge:src(pics[i])
+let inner=glyph[link]?'<span class="glyph">'+glyph[link]+'</span>':'<img class="'+(badge?.match(/^\d/)?'seal':'')+'" alt="" src="'+asset+'">'
+return '<a href="#'+link+'"><span class="icon" style="--c:'+colors[i]+'">'+inner+'<svg viewBox="0 0 1 1" preserveAspectRatio="none"><use href="#tabShape" stroke="#ffffffbb" fill="none" stroke-width=".015"/></svg></span>'+text+'</a>'}
+
+menus.forEach((s,i)=>{$('#bar time').insertAdjacentHTML('beforebegin','<a href="#g'+i+'">'+s+'</a>');$('aside').innerHTML+='<a href="#g'+i+'">▱　'+s+'</a>';$('#folders').innerHTML+=folder(i,s,'g'+i)})
+
+function tick(){let t=new Date(),s=t.toTimeString().slice(0,8);$('#clock').textContent=s;$('#bar time').textContent='✦　'+(t.getMonth()+1)+'月'+t.getDate()+'日 周'+'日一二三四五六'[t.getDay()]+'　'+s.slice(0,5)}
+tick();setInterval(tick,1000)
+$('#screen').onclick=e=>{if(!location.hash){e.preventDefault();location.hash='desk'}}
+$('#expand').onclick=e=>{e.preventDefault();$('#finder').classList.toggle('full')}
+document.onkeydown=e=>{if(e.key==='Escape'&&!d.open)location.hash=location.hash==='#desk'?'':'desk'}
+const options=[['广西大学','南昌大学'],['扇贝考研','杭州萤石网络','广东省规划院'],['辨词原型','空间设计作品','互动实验','多模态大模型'],['生活相册','健身日志']]
+const records={
+ "g23": [
+  "多模态大模型 · 智能摄像机事件摘要",
+  "萤石实习延伸　·　个人产品与评测方案",
+  [
+   [
+    "查看萤石实习",
+    "#g11"
+   ],
+   [
+    "样本复核示例",
+    "#quality"
+   ]
+  ],
+  [
+   "多模态大模型（VLM）事件摘要与告警策略",
+   "做视觉算法测评时，我开始关注智能摄像机的通知体验。用户收到人形告警后，能否仅凭一条有画面依据的摘要，判断是否需要回放？我设计了模型触发、提示词约束、降级策略与离线评测方案。当前为个人设计，示例均为预设内容。",
+   [
+    "场景分层与模型调用",
+    "以视觉检测结果触发事件，先合并同一事件的连续提醒。普通经过保留基础通知。涉及停留或物品状态变化时，选取事件前、中、后的关键帧供模型分析。单帧输入只允许描述静态事实，降低无效调用和时间推断风险。"
+   ],
+   [
+    "Prompt 设计与证据约束",
+    "输入按时间排序的关键帧及时间戳。要求模型输出主体、可见动作、物品变化、证据帧编号与无法确认的内容。生成通知前逐项核对证据，禁止从服装推断职业、从停留推断意图。"
+   ],
+   [
+    "异常降级与通知时效",
+    "关键动作被遮挡时，只描述可证实的状态变化。模型超时、缺少证据帧或输出格式异常时回退至基础提醒，保留录像入口。重要告警优先送达，摘要可稍后补充。"
+   ],
+   [
+    "离线评测与对照组",
+    "按光照、遮挡程度和主体数量分层构建评测集，由人工标注可见事实与关键事件。用同一批事件对比基础提醒、单帧描述和多帧摘要。幻觉率＝含无依据陈述的摘要数 ÷ 生成摘要总数。关键事件召回率＝正确提醒的关键事件数 ÷ 人工标注的关键事件总数。"
+   ],
+   [
+    "上线决策与成本约束",
+    "先让用户依据通知决定是否回放，再对照完整录像核查是否漏看重要事件。仅当漏看风险可控时，再比较不必要回放次数、P95 通知延迟与每千次事件的推理成本。以上为验证计划，未接入真实设备或运行模型。"
+   ]
+  ],
+  [
+   "门口有人，需要打开录像吗？",
+   "在萤石接触图像识别之后，我开始想，摄像头能不能多告诉用户一句话？比如“有人放下一个纸箱后离开”。我把这个想法整理成了个人方案。下面三条通知是示例，还没有连接摄像头或调用模型。",
+   [
+    "什么时候值得多看几张图",
+    "同一个人连续经过，合成一条提醒就够了。要是门口多了一个箱子，就要把之前、当时、之后的画面放在一起看。只看一张照片，很难说清谁放下了什么。"
+   ],
+   [
+    "让模型说清楚依据",
+    "我会请模型按时间看图，先列出看见谁、做了什么、哪张图能证明，再写一句短通知。看见一个人穿制服，不代表知道他是快递员。"
+   ],
+   [
+    "看不清或来不及时怎么办",
+    "镜头被挡住后，箱子不见了，只能说“原来的位置没看到箱子”。如果模型迟迟没答复，就先发普通提醒，保留查看录像的入口。"
+   ],
+   [
+    "怎么检查它有没有乱说",
+    "挑白天、夜里、逆光、多人同时出现的录像，先由人写下能确认的事。再比较普通提醒、看一张图和看多张图的结果，分别数一数有多少条添了没发生的事，又漏掉了多少件重要的事。"
+   ],
+   [
+    "用户少看了录像，一定是好事吗？",
+    "我会让人先读通知，决定要不要看录像，再对照完整视频。少看几次却漏了重要事情，就需要调整。还要算一算，最慢的一批通知要等多久，每一千次提醒要花多少钱。"
+   ]
+  ]
+ ],
+ "g10": [
+  "扇贝考研",
+  "AI 产品实习生　·　2026.06 — 09",
+  [
+   [
+    "体验辨词原型 ↗",
+    "review.html"
+   ],
+   [
+    "查看产品案例",
+    "#g20"
+   ]
+  ],
+  [
+   "考研英语测评与首次练习转化设计",
+   "围绕新用户从能力测评到首次练习的路径，我梳理了两个可能导致用户中断的因素。一是测评耗时不明确，二是报告没有告诉用户从哪项练习开始。方案分别从答题连续性和推荐相关性切入。",
+   [
+    "用户漏斗与问题定位",
+    "将用户路径拆为开始测评、完成测评、查看报告、开始专项练习四个事件。若用户在答题中途退出，优先排查题量与中断成本。若用户已读报告但没有练习，则检查推荐内容和入口是否容易理解。"
+   ],
+   [
+    "测评流程与断点续答",
+    "在测评前展示预计耗时，答题中显示进度，退出后保留已完成题目。对续答用户单独统计恢复后完成情况，避免把同一次测评的多次进入重复计为新测评。"
+   ],
+   [
+    "推荐逻辑与冷启动",
+    "按词汇、语法、长难句、阅读理解、翻译拆解能力维度。优先从有足够错题证据的薄弱项推荐任务，再结合备考周期和每日可用时长调整练习量。样本不足时先补测，避免过早给用户贴标签。"
+   ],
+   [
+    "核心指标与验证设计",
+    "以同批首次测评用户为观察对象。测评完成率＝完成测评人数 ÷ 开始测评人数。首次练习转化率＝查看报告后开始首次练习的人数 ÷ 查看报告人数。建议分开验证续答和推荐入口，补充观察首次练习完成率，防止点击增长掩盖中途退出。"
+   ],
+   [
+    "交付范围",
+    "测评流程与指标为产品设计方案。可操作的「辨词」是我在此基础上做的独立原型，用预设题目演示推荐后的练习环节，未使用扇贝线上用户数据。"
+   ]
+  ],
+  [
+   "测完英语之后，今天该练什么？",
+   "我在扇贝考研关注两个问题。答题中途有事离开，回来还得从头做吗？看完分数，能知道今晚该练哪道题吗？我把这两件事分开想。",
+   [
+    "先看用户停在哪儿",
+    "我把整个过程拆成四步，分别是开始答题、交卷、看报告、做练习。答到一半就走的人，可能没时间做完。读完报告就走的人，可能没找到合适的练习。两种情况需要不同的改法。"
+   ],
+   [
+    "让人能接着做",
+    "我希望用户开始前就知道大概要花多久，做到一半能看到还剩多少题。临时离开，再回来就从上次的题目继续。统计时，同一个人回来续答也只算一次。"
+   ],
+   [
+    "把薄弱项变成一道练习",
+    "比如报告说阅读偏弱，可错题里反复出现的是近义词。那就先给一组辨析题。每天只有十分钟的人可以先做这一组，时间多再加阅读。如果只答了一两道题，先请他多做几题再判断。"
+   ],
+   [
+    "改了以后看什么",
+    "先看开始测评的人里有多少交了卷，再看读过报告的人里有多少开始练习。最后还要看他们有没有做完第一组题，避免按钮点得多，真正练习的人却没变多。"
+   ],
+   [
+    "我另外做了个小样",
+    "下面的「辨词」可以实际试三组题，看看选错后怎么解释、怎么换个句子再问一次。题目是我预先写好的，和扇贝的线上数据分开。"
+   ]
+  ]
+ ],
+ "g11": [
+  "杭州萤石网络",
+  "数据标注与分析　·　2026.04 — 06",
+  [
+   [
+    "多模态大模型设计 ↗",
+    "#g23"
+   ],
+   [
+    "查看样本复核示例",
+    "#quality"
+   ]
+  ],
+  [
+   "视觉算法测评支持与样本质量管理",
+   "我参与视觉算法训练与测试数据准备、样本质检和疑难样本复核。核心判断是找到识别偏差的来源，区分原始数据质量、标注一致性与模型预测问题。",
+   [
+    "数据准入与质量检查",
+    "按项目规范完成图像分类和目标标注，核对文件格式、目标类别和标注完整性。将模糊图、重复样本与标注异常分开记录，便于区分需重新采集的素材和可直接返修的样本。"
+   ],
+   [
+    "边界样本与跨角色协作",
+    "以局部遮挡为例，类别争议可能来自可见信息不足，也可能来自标注规则理解不一致。保留原图、对应规则和争议点，协同质检与算法人员确认判定依据，再据此复核同类样本。"
+   ],
+   [
+    "误差归因与测评支持",
+    "整理测试样本，关注抽检问题分布、返修情况和数据处理耗时。对于预测结果与标注不一致的样本，先复核输入和标注，再将仍有偏差的场景交给算法同事分析。"
+   ],
+   [
+    "产品复盘",
+    "用户反馈的“识别不准”需要拆成可复现的问题。记录触发场景、预期结果和实际输出后，团队才能判断该补充数据、更新规范，还是排查模型。下方的多模态通知设计是个人延伸方案。"
+   ]
+  ],
+  [
+   "一张图片标错了，还是机器认错了？",
+   "我在萤石做的工作，是给识别图片的算法准备练习题和考试题。图片相当于题目，人工标注相当于参考答案。机器和答案对不上时，得先弄清哪一步出了错。",
+   [
+    "先把题目和答案检查一遍",
+    "我按要求给图片分类，标出画面中的目标，再检查有没有漏标、标错或重复。照片太糊，可能需要换素材。图片清楚但漏了目标，就需要把答案补齐。"
+   ],
+   [
+    "碰到拿不准的图片怎么办",
+    "比如一个物体被挡住一半，两个人可能会选不同类别。我会把原图和对应的标注要求放在一起，说清楚大家在哪一步判断不同，再请质检和算法同事一起确认。"
+   ],
+   [
+    "把问题交给能处理的人",
+    "我还会整理测试用的图片，看哪些问题反复出现，哪些需要返工、处理要多久。确认照片看得清、答案也没错后，如果机器还认错，就把这个具体例子交给算法同事。"
+   ],
+   [
+    "我从中学到了什么",
+    "一句“摄像头认不准”很难让人动手改。说清当时画面里有什么、应该认成什么、机器认成了什么，下一步才好判断。后来我还自己设计了一套摄像头通知方案。"
+   ]
+  ]
+ ],
+ "g12": [
+  "广东省规划院",
+  "项目实习生　·　2025.03 — 08",
+  [
+   [
+    "查看协作台账示例",
+    "#ledger"
+   ],
+   [
+    "相关个人规划作品",
+    "#works"
+   ]
+  ],
+  [
+   "宜丰县国土空间规划的需求跟踪与版本验收",
+   "我参与县乡部门与编制团队之间的资料对接和成果审查跟进。工作重点是让每条修改意见都能追溯到资料来源、受影响的交付件和复核结果。",
+   [
+    "需求澄清与依赖梳理",
+    "从交付成果倒推所需资料，梳理提供部门、资料用途和关键节点。对缺失项逐条跟进，优先关注会影响下游制图和方案论证的输入。"
+   ],
+   [
+    "变更管理与影响分析",
+    "汇总不同部门的修改意见，维护问题台账。涉及多份成果的事项，分别记录图纸、文本和统计表中的关联位置，避免单份文件更新后遗漏其他依赖项。"
+   ],
+   [
+    "验收标准与版本回溯",
+    "按审查意见逐版核对修改结果。以地块边界调整为例，验收需检查图面范围、面积表和文字说明是否一致。出现差异时保留待复核状态。链接中的案例为方法演示。"
+   ],
+   [
+    "协作复盘",
+    "交付进度取决于问题是否通过复核。对接时同时说明缺什么、影响哪份成果、由谁确认，比单独同步文件接收进度更有用。"
+   ]
+  ],
+  [
+   "一条修改意见，怎么跟到最后？",
+   "在宜丰县国土空间规划项目里，县乡部门提供资料和意见，编制团队改图、改表、改说明。我在中间帮忙跟进，保证大家知道缺什么、谁来补、改完怎么核对。",
+   [
+    "先问清资料用在哪儿",
+    "先看要交哪些成果，再核对每份成果需要谁提供什么材料。如果一份资料迟迟没来，后面好几张图都画不了，我就优先跟进这一项。"
+   ],
+   [
+    "一条意见可能要改三个地方",
+    "比如有人提出改一块地的边界。地图得改，表里的面积要跟着算，说明文字也要核对。我会把这些位置一起记在清单里。"
+   ],
+   [
+    "收到新版，再对一遍",
+    "我按清单逐项核对。如果图改了、表里还是旧数字，这件事就先留着，标明差异，下一版回来再查。下面有一份模拟清单，可以看看具体做法。"
+   ],
+   [
+    "我的体会",
+    "别人问进度时，说“图已经到了，面积表还等对方确认”，比只说“新版收到了”更有用。接手的人能马上知道下一步该找谁。"
+   ]
+  ]
+ ],
+ "quality": [
+  "样本复核示例",
+  "萤石实习复盘　·　模拟记录",
+  [
+   [
+    "返回萤石实习",
+    "#g11"
+   ]
+  ],
+  [
+   "样本问题分类与复核路径",
+   "以下为模拟的视觉测评记录，展示问题归因和流转方式，不包含企业样本。",
+   [
+    "A01　输入质量异常",
+    "目标模糊，无法建立可靠的参考标签。标记为待复核，确认样本是否满足测评准入要求。"
+   ],
+   [
+    "A02　标注一致性异常",
+    "局部遮挡导致类别分歧。关联原图和规范，提交质检确认后确定同类样本的返修范围。"
+   ],
+   [
+    "A03　预测结果偏差",
+    "输入与标签复核通过后，预测仍与参考标签不符。记录场景、预期类别和实际输出，提交算法侧排查。"
+   ]
+  ],
+  [
+   "从图像质量到预测结果",
+   "以下为方法演示，使用虚构样本编号，不含企业数据。",
+   [
+    "A01　画面模糊",
+    "目标轮廓无法辨认，标注与预测结果不一致。先标记为图像质量待复核，确认能否用于评测。"
+   ],
+   [
+    "A02　规则分歧",
+    "目标被局部遮挡，复核人员对归类意见不同。附上原图与对应规范，等待质检确认，再决定是否返修同类样本。"
+   ],
+   [
+    "A03　预测偏差",
+    "原图清晰，类别与标注均已复核，预测仍不一致。保留场景、预期类别和实际输出，交给算法同事进一步分析。"
+   ]
+  ]
+ ],
+ "ledger": [
+  "协作台账示例",
+  "规划项目复盘　·　模拟记录",
+  [
+   [
+    "返回规划院实习",
+    "#g12"
+   ]
+  ],
+  [
+   "跨版本变更与验收示例",
+   "以地块边界变更为例，模拟同一条需求在不同版本的流转过程。",
+   [
+    "01　需求澄清",
+    "确认边界依据与提供方，识别关联交付件，包括用地图、面积表和文本说明。"
+   ],
+   [
+    "02　差异复核",
+    "第二版图纸已经变更，统计表仍引用旧值。记录版本差异，保留待复核状态。"
+   ],
+   [
+    "03　验收确认",
+    "第三版图表一致，提交对接人确认后记录日期、版本和页码，便于追溯。"
+   ]
+  ],
+  [
+   "一条审查意见怎么走到确认？",
+   "示例任务为更新地块边界。以下版本和任务均为示意。",
+   [
+    "01　待补充",
+    "确认边界依据与资料提供方，记录影响范围，包括用地图、面积统计表与文本说明。"
+   ],
+   [
+    "02　待复核",
+    "收到第二版图纸，对照意见定位变化。图纸已更新，统计表仍为旧值，保留未完成状态并标注差异。"
+   ],
+   [
+    "03　待确认",
+    "第三版图表一致，提交对接人确认。获得确认后记录日期、版本及对应页码，方便后续回查。"
+   ]
+  ]
+ ],
+ "g20": [
+  "辨词 · 英语复习原型",
+  "独立产品实践　·　交互原型",
+  [
+   [
+    "开始三题练习 ↗",
+    "review.html"
+   ],
+   [
+    "测评与推荐设计",
+    "#g10"
+   ]
+  ],
+  [
+   "易混词复习的反馈机制与迁移验证",
+   "学习者答对原题，可能依赖原句记忆。为区分记住答案和掌握词义，我制作了三组易混词的交互原型，将即时反馈、换句复测与后续复习安排串联起来。",
+   [
+    "最小可行原型（MVP）",
+    "以 economic / economical 为例，首题考查 economic growth。若用户误选，系统解释词义差别，随后用公交与驾车谁更省钱的新语境检验理解，目标答案改为 economical。"
+   ],
+   [
+    "错题分流与复习策略",
+    "首轮答错的词加入本轮复测队列，展示辨析并安排次日复习。首轮答对的词跳过本轮复测，两天后再复习。优先缩短本轮练习，把额外时间留给有错误证据的词。"
+   ],
+   [
+    "指标口径与实验思路",
+    "区分首轮正确率与换句复测正确率。后者只统计进入复测的题目，无错题时不计算。后续可在首轮答错的用户中对比原句重复和换句练习，以次日未见例句的正确率判断迁移效果。"
+   ],
+   [
+    "可体验范围",
+    "原型包含三组预设例句，展示首轮结果、复测结果和日历日期。记录只在当前页面生效，刷新后重置，暂不提供每日推送或跨设备同步。"
+   ]
+  ],
+  [
+   "换个句子，还会选对吗？",
+   "我想弄清楚，刚才那道题答对了，是理解了词义，还是只记住了答案？所以我做了一个能直接试的三题小练习。",
+   [
+    "先试第一题",
+    "economic growth 是“经济增长”。假如你选错了，页面会解释两个词的区别。接下来再问“坐公交比开车更省钱”，这一次就该选 economical。"
+   ],
+   [
+    "做错了才多练一次",
+    "答错的词，这一轮换个句子再问，明天再复习。答对的词，过两天再看。这样就不用把已经会的题从头刷一遍。"
+   ],
+   [
+    "怎么看自己有没有学会",
+    "我把第一轮答对了多少题、换句子后又答对多少题分开显示。以后还可以让一组人反复做原题，另一组换句子练习，第二天一起做新题，再看看谁掌握得更牢。"
+   ],
+   [
+    "这个小工具能做什么",
+    "可以做三组题、看解析和下次复习日期。关掉或刷新页面就重新开始，到了日期也不会自动发提醒。"
+   ]
+  ]
+ ],
+ "village": [
+  "月塘村 · 规划决策支持",
+  "产品方案　·　关联 13 张规划图纸",
+  [
+   [
+    "翻阅月塘村图纸",
+    "#p4"
+   ],
+   [
+    "体验规划评图",
+    "#g22"
+   ]
+  ],
+  [
+   "月塘村规划决策支持与政策检索设计",
+   "基于村庄规划图纸，我梳理了三类使用者的需求。规划师需要快速定位依据，评审人员关注可追溯性，村委关心方案如何改变日常通行。首版方案聚焦政策检索、用地初筛与汇报初稿，最终判断由规划人员负责。",
+   [
+    "检索增强生成（RAG）方案",
+    "按政策文件、版本和适用范围组织资料。查询时先筛选有效条文，再生成附带文件名、条款位置和原文的摘要。资料缺失或版本冲突时暂停给出结论，明确提示待补材料。"
+   ],
+   [
+    "选址约束与排序逻辑",
+    "以公共服务设施为例，先按硬性条件排除不符合要求的地块，缺少必要字段的地块标记为待核查。对剩余地块再比较步行可达性与现有服务覆盖，展示每个备选项的筛选依据。"
+   ],
+   [
+    "多角色信息架构",
+    "按场地现状、主要矛盾、备选方案和待确认事项组织汇报初稿。村委可从公共节点和日常路线进入，评审人员可从判断结论回查关联图纸及政策原文。"
+   ],
+   [
+    "评测设计与交付边界",
+    "用具有明确出处的问题评估条文引用准确性，加入证据不足的问题检查拒答是否合理。对比人工与辅助检索的完成时间，并计入复核成本。现有成果为图纸和方案，评图演示基于关键词规则，未接入真实政策库。"
+   ]
+  ],
+  [
+   "村里要添一处公共设施，先看什么？",
+   "画月塘村的规划图时，我发现同一份材料，规划师要找规定，评审想核对依据，村里人更想知道以后走哪条路。我据此整理了一套辅助查资料、挑地点和讲方案的思路。",
+   [
+    "先找到规定的原文",
+    "比如有人问“这块地能不能用”，工具先找适用于这里的文件，把原文和出处放在旁边。两份材料说法不一样，就标出来请人核实。"
+   ],
+   [
+    "再比较几个地点",
+    "先排除明确不能用的地块。资料没找齐的放在一边，等查清楚再说。剩下的地点可以比较村民步行要多久，附近有没有类似设施，最后由规划人员判断。"
+   ],
+   [
+    "同一份方案，给不同的人看",
+    "和村里人讲，可以先指着图说清楚哪里有新设施、从家里怎么过去。评审想看理由，就从这处设施翻到相应图纸和文件。"
+   ],
+   [
+    "怎么知道它能不能帮上忙",
+    "我会找几道有明确答案的问题，再加几道资料不够的问题，看工具能不能找到原文、什么时候该说不知道。把查找和核对的时间都算上，再和人工查资料比较。目前能看图纸和试用评图小工具，政策查询还在设计阶段。"
+   ]
+  ]
+ ]
+}
+const designNotes=["以到站旅客的出行路径为主线，梳理出站、步行、停留三个场景。把街区功能布局与行人视角对应起来，讨论 AR 导览信息应在哪个决策点出现。可结合第 3、4 张图核对空间组织与交互场景。","从路网、街坊到建筑界面逐级拆解步行体验。用总平面定位公共空间与绿地的连接关系，再用剖面和节点透视判断街道尺度。第 3 至 5 张图呈现从设计推演到具体节点的过程。","把空间目标拆成地块级约束。以地块编号关联用地表和分项控制图，交叉核对功能、开发强度与高度。第 3、4 张图展示同一地块在不同控制维度下的表达。","通过区域数据、综合评价和空间分区解释用地布局的依据。阅读时可固定一个片区，从第 4 张评价图追踪到第 8 张用地布局图，比较不同约束对最终选择的影响。","按村庄整体结构、公共节点、街巷和院落组织设计信息。前五张正图用于快速理解空间方案，后续作品册补充现状调研与设计细节。关联的决策支持方案进一步讨论政策检索和选址初筛。"]
+const toolNotes=[["训练容量汇总与评图规则匹配","训练日志按动作解析重量、次数和组数，汇总单项与整次训练容量，无法解析的记录会提示重填。评图助手将场地描述中的关键词映射到步行、滨水、村庄与车行冲突等检查项。两者均为本地规则原型，未调用大模型。"],["健身时少按几次计算器，评图时少漏一个问题","在训练日志里填上练了什么、每组多重、做了几次和几组，就能算出今天一共举了多少重量。试试把评图输入改成“村口停车占了步道”，看看会提醒你检查哪些地方。两个小工具按写好的规则工作，没有连接大模型。"]]
+let reading=0,activeScene=0
+function getStory(k){
+ const [org,role,links,pro,easy]=records[k]
+ const [title,intro,...steps]=reading?easy:pro
+ return [org,role,title,intro,steps,links]
+}
+function setReading(value){
+ if(value===reading)return
+ const pane=$('#pane'),line=$('#reading').getBoundingClientRect().bottom+12
+ const position=()=>[...pane.querySelectorAll('.step,.cases a,figure,.lab')].filter(x=>x.offsetWidth)
+ const nodes=position(),ix=nodes.findIndex(x=>x.getBoundingClientRect().bottom>line)
+ const old=pane.scrollTop,offset=ix<0?0:nodes[ix].getBoundingClientRect().top
+ reading=value
+ route()
+ const node=position()[ix]
+ pane.scrollTop=old<15?0:node?node.getBoundingClientRect().top-offset:old
+}
+function modeBar(h,idx){
+ let bar=$('#reading')
+ bar.hidden=!(idx===1||(/^g2|^p[0-4]$/.test(h)||['works','village','g31'].includes(h)))
+ if(bar.hidden)return
+ $('#crumb').innerHTML=h==='g1'||h==='g2'?menus[idx]:h.startsWith('p')?'<a href="#works">‹ 作品目录</a>':'<a href="#g'+idx+'">‹ 返回'+menus[idx]+'</a>'
+ bar.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(reading===i)))
+}
+const scenes=[
+['放下纸箱','有人抱箱靠近 → 俯身放下 → 人离开，箱子留在门口','快递员送达了包裹','有人在门口放下一个纸箱后离开。','画面支持放下动作，无法确认职业和箱内物品。'],
+['夜间遮挡','有人进入 → 镜头被遮挡 → 先前的箱子不再可见','陌生人偷走了快递','门口有人经过，遮挡结束后未见原处纸箱。','缺少取走动作的画面，无法判断物品去向或人物意图。'],
+['单帧停留','只有一张门前站人的画面','有人在门外徘徊很久','门前检测到一人站立。','单帧不能证明时长，不能推断徘徊。']]
+function changeScene(i){
+activeScene=i;document.querySelectorAll('.story button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+let [,frames,bad,good,why]=scenes[i]
+$('#sceneText').innerHTML='<p>'+frames+'</p><s>'+bad+'</s><p><b>'+good+'</b></p>'+why
+}
+function renderCase(key){
+let [org,role,title,intro,steps,links]=getStory(key)
+return '<div class="story"><small>'+org+'　 /　 '+role+'</small><h2>'+title+'</h2><p>'+intro+'</p><div class="links">'+links.map(([name,url])=>'<a href="'+url+'" '+(url.endsWith('.html')?'target="_blank" rel="noopener"':'')+'>'+name+'</a>').join('')+'</div>'+(key==='g23'?'<div style="background:#eff4ed;padding:1em;margin-bottom:1em"><b>通知对照 · 预设示例</b><p>'+scenes.map((v,i)=>'<button style="padding:.65em;margin:2px;background:#25554a" onclick="changeScene('+i+')">'+v[0]+'</button>').join('')+'</p><div id="sceneText"></div></div>':'')+steps.map(([name,body],i)=>'<div class="step"><b>0'+(i+1)+'</b><div><h3>'+name+'</h3><p>'+body+'</p></div></div>').join('')+'</div>'
+}
+function caseList(keys){return '<div class="cases">'+keys.map(k=>{let [org,role,title]=getStory(k);return '<a href="#'+k+'"><b>'+org+'　↗</b><span>'+role+'</span><div>'+title+'</div></a>'}).join('')+'</div>'}
+
+function route(){
+let h=location.hash.slice(1),m=h.match(/^p([0-4])$/),g=h.match(/^g([0-3])([0123])?$/),idx=g?+g[1]:['quality','ledger'].includes(h)?1:2
+document.body.classList.toggle('focus',!!h);$('#enter').textContent=h?'↙  返回书桌':'点击屏幕，进入我的桌面  ↗';$('#enter').href=h?'#':'#desk'
+$('#finder').hidden=!(g||m||h==='works'||Object.hasOwn(records,h));$('#pane').scrollTop=0
+document.querySelectorAll('aside a').forEach((x,i)=>x.classList.toggle('active',i===idx))
+modeBar(h,idx);$('#head span').textContent=menus[idx];let sub=g?.[2],box=$('#groups')
+box.innerHTML=g&&sub===undefined?'<div class="iconlist">'+options[idx].map((s,i)=>folder((idx+i)%4,s,'g'+idx+i)).join('')+'</div>':g?'<a href="#g'+idx+'">‹ 返回'+menus[idx]+'</a>':''
+document.querySelectorAll('main section').forEach(x=>x.hidden=true)
+if(h==='works'||h==='g21')$('#works').hidden=false
+if(g&&sub!==undefined){
+if(idx===0){let col=$('#about .grid').children[idx];box.innerHTML+='<h2>'+options[idx][sub]+'</h2>'+col.children[2*sub].outerHTML+col.children[2*sub+1].outerHTML}
+
+if(h==='g30')$('#life').hidden=false
+if(h==='g22'||h==='g31')$('#product').nextElementSibling.hidden=false
+}
+
+
+if(h==='g1')box.innerHTML+=caseList(['g10','g11','g12'])
+if(h==='g2')box.innerHTML+=caseList(['g23','g20','village'])+'<div class="links"><a href="review.html" target="_blank" rel="noopener">直接体验辨词 ↗</a><a href="#g22">训练日志与规划评图</a><a href="apps.html">打开全部互动项目 ↗</a><a href="#works">五组空间设计 · 35 张图</a></div>'
+if(Object.hasOwn(records,h)){
+ if(!g)box.innerHTML='<a href="#g'+idx+'">‹ 返回'+menus[idx]+'</a>'
+ box.innerHTML+=renderCase(h);if(h==='g23')box.querySelector('.links').insertAdjacentHTML('afterbegin','<a href="camera.html">独立打开通知演示 ↗</a>');if(h==='g23')changeScene(activeScene);$('#head span').textContent=records[h][0]
+}
+if(h==='g22'||h==='g31'){
+ box.innerHTML+='<div class="links"><a href="fitness.html">独立打开训练日志 ↗</a><a href="planning.html">独立打开评图助手 ↗</a></div>'
+ const lab=$('#product').nextElementSibling
+ lab.querySelector('h2').textContent=toolNotes[reading][0]
+ lab.querySelector('p').textContent=toolNotes[reading][1]
+}
+if(!$('#reading').hidden)box.querySelector(':scope > a')?.remove()
+if(h==='works'||h==='g21')$('#works h2').textContent=reading?'从街区到村庄':'空间设计 · 场景与规划约束'
+
+$('#pane').scrollTop=0
+d.close();a.hidden=!m;$('main').hidden=!!m;if(!m)return;
+id=+m[1];let [title,intro,labels]=projects[id];a.innerHTML=(id===4?'<a href="#village">规划决策支持方案 ↗</a>':'')+'<h2>'+title+'</h2><p>'+(reading?intro:designNotes[id])+'</p><small>点击图纸放大　/　方向键翻页</small><div>'+files[id].map((_,i)=>'<a href="#f'+i+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView()">'+String(i+1).padStart(2,'0')+'</a>').join('')+'</div>'+files[id].map((f,i)=>'<figure id="f'+i+'">'+(id===4?({0:'<h3>01　正图</h3>',5:'<h3>02　作品册</h3>'}[i]||''):'')+'<figcaption>'+String(i+1).padStart(2,'0')+'　/　'+labels.split('|')[i]+'</figcaption><img class="sheet" width="2300" height="1600" loading="lazy" alt="'+labels.split('|')[i]+'" onclick="show('+i+')" src="'+src(f)+'"></figure>').join('')+'<a href="#works">← 返回目录</a><a href="#p'+((id+1)%5)+'">下一组作品 →</a>';scrollTo(0,0)}
+onhashchange=()=>{activeScene=0;route()};route()
+function show(n){let l=files[id].length;k=(n+l)%l;$('#large').src=src(files[id][k]);$('#count').textContent=(k+1)+' / '+l;$('#stage').className='';if(!d.open)d.showModal()}
+$('#prev').onclick=()=>show(k-1);$('#next').onclick=()=>show(k+1);$('#quit').onclick=()=>d.close();$('#zoom').onclick=$('#large').onclick=()=>$('#stage').classList.toggle('big');d.onkeydown=e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)}
+$('#calc').onclick=()=>{let total=0,groups=0;let lines=$('#sets').value.trim().split(/\n/).map(x=>{let m=x.match(/^(.+?)\s*(\d+(?:\.\d+)?)\s*(?:kg|公斤)\s*(\d+)次\s*(\d+)组$/i);if(!m)return '请按示例填写这一行';let v=m[2]*m[3]*m[4];total+=v;groups+=+m[4];return m[1]+' · '+v+' kg'});$('#log').textContent=lines.join('\n')+'\n合计 '+groups+' 组 · 训练容量 '+total+' kg'}
+$('#review').onclick=()=>{let s=$('#brief').value.trim(),q=[];for(let [r,t] of [[/站|路|行|交通/,'沿实际步行路线标出绕行点，过街位置和入口是否对齐？'],[/公园|河|绿|水/,'从街道到绿地有哪些可进入的边界？在剖面上标出高差。'],[/村|院|宅/,'把村民日常路线叠到总图上，哪些院落出入口受到影响？'],[/车辆|机动车|停车|车流|车道/,'车辆转弯时是否穿过主要人流？补一张冲突点示意图。']])if(r.test(s))q.push(t);$('#list').textContent=q.length?q.map((v,i)=>i+1+'. '+v).join('\n'):'请补充场地类型、主要使用者与具体障碍，例如村口停车占用步道。'}
+</script><style>
+#player{position:fixed;bottom:0;left:0;width:100%;height:56px;background:rgba(255,255,255,.30);backdrop-filter:blur(14px);border-top:1px solid #fff8;display:flex;align-items:center;padding:0 6vw;gap:2vw;color:#241914;font-size:14px;line-height:1.35}
+.focus #player{display:none}#enter{bottom:94px}.focus #enter{bottom:0}
+#player .disc{padding:0;flex:none;width:88px;height:88px;transform-origin:center;border-radius:50%;margin-top:-44px;background:repeating-radial-gradient(transparent 0 2px,#ffffff13 3px),conic-gradient(#101010,#454545,#060606,#141414,#444,#090909,#101010);box-shadow:0 3px 9px #0007;position:relative;animation:spin 6s linear infinite paused}
+.disc:after{content:'';position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#181818 5%,transparent 6%),url(media/a525.jpg) center/cover}.playing .disc{animation-play-state:running!important}@keyframes spin{to{transform:rotate(360deg)}}
+#seek{flex:1;min-width:35px;accent-color:#6b3a25}#player label{cursor:pointer}#player button:not(.disc){border-radius:100%;width:32px;height:32px;padding:0}#timer{font:13px monospace}#smoke{position:absolute;pointer-events:none;left:69.4%;top:39.5%;width:13%;height:25%;filter:blur(1.6px)}.focus #smoke{display:none}
+@media(max-width:640px){#player{padding:0 3vw;font-size:12px}#player .disc{width:70px;height:70px;margin-top:-28px}#timer{display:none}.iconlist{gap:3cqw;flex-wrap:wrap}}
+</style>
+<style>
+#player{gap:1.3vw;padding:0 4vw}#player b{font:600 14px/1.3 Arial;max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#player b a{display:block;font:11px/1.4 Arial}
+#visual{position:relative;flex:1;height:46px;min-width:30px}#wave,#seek{position:absolute;inset:0;width:100%;height:100%;margin:0}#seek{opacity:0;cursor:pointer}#visual:focus-within{outline:1px solid #fff8;border-radius:5px}
+#player #skip{background:transparent;color:#301f1c;font-size:16px}#player label{white-space:nowrap}
+@media(max-width:650px){#player{gap:5px;padding:0 2vw}#player b{max-width:68px;font-size:12px}#player b a{font-size:9px}#player label{font-size:0}#player label:after{content:'＋';font-size:18px}#player #skip{width:22px}}
+</style>
+<audio id="audio" preload="none"></audio>
+<div id="player"><button class="disc" title="播放或暂停" aria-label="黑胶唱片"></button><b><span id="track"></span><a href="media/credits.txt" target="_blank" id="artist">Kevin MacLeod</a></b><button id="toggle" aria-label="播放或暂停">▶</button><button id="skip" title="下一首" aria-label="下一首">▶▏</button><div id="visual"><canvas id="wave"></canvas><input type="range" id="seek" aria-label="进度" value="0" max="1000"></div><span id="timer">00:00 / 00:00</span><label title="导入音频">导入音频<input hidden id="pick" type="file" accept="audio/*"></label></div>
+<script>const tracks=[["Windswept"],["Carefree"]]</script>
+<script>
+const song=$('#audio'),pick=$('#pick'),ac=new AudioContext(),an=ac.createAnalyser(),wave=$('#wave'),pen=wave.getContext('2d')
+an.fftSize=2048;an.smoothingTimeConstant=.72
+ac.createMediaElementSource(song).connect(an).connect(ac.destination)
+const bins=new Uint8Array(an.frequencyBinCount)
+let manual=false,current=0,url
+function loadSong(n,file){
+if(url)URL.revokeObjectURL(url)
+current=n
+let name=file?file.name.replace(/\.[^.]+$/,''):tracks[n][0]
+$('#track').textContent=name;$('#artist').textContent=file?'本地音乐':'Kevin MacLeod'
+song.src=file?(url=URL.createObjectURL(file)):'media/'+name+'.mp3'
+}
+function frame(){
+requestAnimationFrame(frame)
+if(!wave.clientWidth)return
+const w=wave.clientWidth,h=46
+if(wave.width!==w*2){wave.width=w*2;wave.height=92;pen.scale(2,2)}
+pen.clearRect(0,0,w,h);an.getByteFrequencyData(bins)
+let n=Math.floor(w/5),f=song.currentTime/song.duration||0
+pen.lineWidth=3;pen.lineCap='round'
+for(let i=0;i<n;i++){
+let u=i/n,x=(i+.5)*w/n,b=2*Math.pow(110,u),l=Math.floor(b),v=(bins[l]*(1-b+l)+bins[l+1]*(b-l))/255
+let a=1+20*Math.pow(Math.min(1,v*(1+u*.42)),1.5)
+pen.strokeStyle=u<f?'#74330e':'rgba(255,251,230,.94)'
+pen.beginPath();pen.moveTo(x,23-a);pen.lineTo(x,23+a);pen.stroke()
+}
+pen.fillStyle='#562b1c';pen.fillRect(f*w,2,1.6,42)
+}
+frame()
+function playing(on){document.body.classList.toggle('playing',on);$('#toggle').textContent=on?'Ⅱ':'▶'}
+song.onplaying=()=>playing(true);song.onpause=song.onwaiting=song.onerror=()=>playing(false)
+const fmt=n=>[Math.floor(n/60),Math.floor(n%60)].map(v=>String(v).padStart(2,'0')).join(':')
+song.onloadedmetadata=song.ontimeupdate=()=>{$('#seek').value=1000*song.currentTime/song.duration||0;$('#timer').textContent=fmt(song.currentTime)+' / '+fmt(song.duration||0)}
+$('#seek').oninput=e=>{if(song.duration)song.currentTime=song.duration*e.target.value/1000}
+function playSong(){ac.resume().catch(()=>{});song.play().catch(()=>playing(false))}
+$('#toggle').onclick=$('.disc').onclick=()=>{manual=true;if(song.paused||ac.state!=='running')playSong();else song.pause()}
+$('#skip').onclick=song.onended=()=>{manual=true;loadSong((current+1)%tracks.length);playSong()}
+pick.onchange=()=>{if(pick.files[0]){manual=true;loadSong(-1,pick.files[0]);playSong()}}
+song.volume=.35;loadSong(0);if(ac.state==='running')playSong()
+for(const s of ['#screen','#enter'])$(s).addEventListener('click',()=>{if(!manual)playSong()})
+
+const ctx=$('#smoke').getContext('2d'),fade=ctx.createLinearGradient(0,500,0,0)
+fade.addColorStop(0,'rgba(255,252,244,.04)');fade.addColorStop(.25,'rgba(255,252,244,.029)');fade.addColorStop(1,'rgba(255,252,244,0)');ctx.strokeStyle=fade
+function drift(t){requestAnimationFrame(drift);if(document.body.classList.contains('focus'))return;ctx.clearRect(0,0,400,512);for(let i=0;i<24;i++){ctx.beginPath();ctx.lineWidth=4+i*.42;for(let j=0;j<=100;j++){let u=j/100,z=t*.00145-j*.1;ctx.lineTo(200+u*(62*Math.sin(z)+24*Math.cos(1.7*z+i*.08)+i*2.2)+Math.sin(i*4+u*6)*(4+u*22),504-j*5)}ctx.stroke()}}requestAnimationFrame(drift)
+</script>
+<style>
+html,body{min-height:100dvh}#kittenStage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#kittenReplay{position:absolute;left:24.4%;top:63.6%;width:16.4%;height:7.7%;background:none;padding:0;border:0;border-radius:18px;overflow:visible}
+#kittenReplay:hover{background:none}
+#kittenReplay:after{content:attr(data-hint);position:absolute;left:50%;top:103%;transform:translateX(-50%);color:#fff5dc;background:#25180edb;opacity:0;white-space:nowrap;padding:5px 12px;line-height:1.5;border-radius:24px;transition:opacity .2s;font-size:12px;pointer-events:none}
+#kittenReplay:focus-visible{outline:2px solid #ffdda0}
+#kittenReplay:focus-visible:after{opacity:1}
+@media(hover:hover){#kittenStage[hidden]+#kittenReplay:hover:after{opacity:1}}
+.focus #kittenStage,.focus #kittenReplay{display:none}
+@media(max-aspect-ratio:1/1){#kittenReplay{min-height:34px}}
+</style>
+<script>
+(()=>{
+const room=document.querySelector('#room')
+room.insertAdjacentHTML('beforeend','<canvas id="kittenStage" width="2304" height="1536" hidden aria-hidden="true"></canvas><button type="button" id="kittenReplay"></button>')
+const stage=document.querySelector('#kittenStage'),c=stage.getContext('2d'),button=document.querySelector('#kittenReplay')
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x),pi=Math.PI
+function ellipse(x,y,rx,ry,col,rot=0){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,rot,0,pi*2);c.fill()}
+function path(d,col,edge,width=1.6){
+ let p=new Path2D(d)
+ if(col){c.fillStyle=col;c.fill(p)}
+ if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke(p)}
+}
+function stroke(d,col,w){path(d,null,col,w)}
+function star(x,y,r,alpha){
+ c.save();c.globalAlpha*=clamp(alpha);c.translate(x,y);c.scale(r,r)
+ path('M0 -1 Q.09 -.1 .8 0 Q.1 .08 0 1 Q-.1 .08 -.8 0 Q-.09 -.1 0 -1','#fff1ac');c.restore()
+}
+const shelf=new Image()
+shelf.src='media/shelf.png'
+const ready=Promise.all([shelf.decode(),document.fonts.ready])
+const tracks=[
+ [[.85,1.5,409,726,427,824,89,0],[1.92,2.45,427,824,495,825,41,0],[2.84,3.34,495,825,410,825,47,0],[5.84,6.6,410,825,409,726,84,0]],
+ [[.99,1.73,490,726,563,831,99,0],[2.05,2.54,563,831,633,831,54,0],[2.99,3.43,633,831,663,831,37,0],[4.64,5.15,663,831,564,831,55,0],[5.7,6.51,564,831,490,726,89,0]],
+ [[.71,1.31,584,726,651,725,80,0],[1.65,2.73,651,725,863,825,139,1],[3.28,3.77,863,825,901,825,43,0],[4.73,5.76,901,825,584,726,145,-1]]
+]
+const starts=[0,.66,1.35],ends=[7.27,7.22,6.49]
+const fur='#0b090c',outline='#482d25',cream='#fffcd7'
+const phase=(t,a,b)=>ease(clamp((t-a)/(b-a)))
+function lift(t,a,b,r=.18){return phase(t,a,a+r)*(1-phase(t,b-r,b))}
+function pet(i,t,air,press,gaze,paw,spin,rest,turn){
+ const blink=lift(t,.36,.57,.09)+lift(t,4.38,4.56,.08)
+ const curious=i===0?Math.sin(t*3.4)*.21:0
+ const prone=i===1?Math.max(rest,press*.36):0
+ const tuck=Math.abs(Math.sin(spin/2))
+ const rim='#674331'
+ c.save()
+ c.lineJoin='round';c.lineCap='round'
+ c.scale(1+press*.13-air*.035,1-press*.19+air*.045)
+ c.translate(0,-43);c.rotate(spin);c.translate(0,43)
+ c.save()
+ c.scale(i===2?-1:1,1)
+ let sway=Math.sin(t*5+i)*10
+ let length=22+air*11-tuck*27
+ const d='M12 -13 C'+(23+length)+' -6 '+(19+length)+' '+(-28+sway)+' '+(14+length)+' '+(-36+sway)+' Q'+(length+7)+' '+(-48+sway)+' '+(length+2)+' '+(-40+sway)
+ stroke(d,outline,12);stroke(d,fur,8.8)
+ c.restore()
+ const torso=c.createLinearGradient(-23,-35,19,-12);torso.addColorStop(0,'#30221e');torso.addColorStop(.57,fur);torso.addColorStop(1,'#191416')
+ c.save();c.scale(1+.32*prone,1-.5*prone)
+ path('M-13 -43 Q-27 -26 -23 -10 C-21 0 18 2 23 -10 Q27 -25 14 -43Z',torso,outline,2)
+ for(let s of [-1,1]){
+  c.save();c.translate(s*16,-12);c.rotate(-s*(air*.97-tuck*.8))
+  ellipse(0,5,8,6.8,outline);ellipse(0,4,7,5.9,fur)
+  c.restore()
+ }
+ c.restore()
+ const headDrop=24*prone+Math.sin(4*t+i)*.7
+ c.save()
+ c.translate(gaze*2,-56+headDrop)
+ c.rotate(curious+gaze*.13+.05*Math.sin(t*5)+turn*.055)
+ for(let s of [-1,1]){
+  c.save();c.scale(s,1);c.translate(21,-10)
+  c.rotate((.09+lift(t,.12,.49)*.34+air*.11)*Math.sin(t*6+s))
+  path('M-13 -12 Q1 -21 15 -21 Q20 -17 10 14Z',fur,outline,2.0)
+  path('M15 -18 Q15 -7 10 10 L1 -8 Q8 -16 15 -18Z','#abd98c',outline,1.2)
+  c.restore()
+ }
+ const ink=c.createRadialGradient(-14,-22,1,0,2,34)
+ ink.addColorStop(0,'#2d201c');ink.addColorStop(.56,fur);ink.addColorStop(1,'#100d0e')
+ path('M-32 3 C-32 -15 -19 -26 0 -26 C19 -26 32 -15 32 3 C32 20 19 27 0 27 C-19 27 -32 20 -32 3Z',ink,outline,2.1)
+ stroke('M-29 -8 Q-18 -28 6 -25','#ffcf8544',1.3)
+ const mad=i===1?lift(t,1.73,2.12,.1)+lift(t,3.73,4.38):0
+ const grin=i===2?Math.max(rest,lift(t,2.8,3.24),lift(t,3.9,4.55)):0
+ for(let s of [-1,1]){
+  c.save()
+  c.translate(s*14.2+gaze*2,5)
+  c.rotate(-s*.09)
+  if(grin>.5||blink>.8){
+   stroke('M-9 2 Q0 -10 9 2',cream,3.4)
+  }else{
+   c.scale(1,Math.max(.06,1-blink))
+   c.beginPath()
+   c.ellipse(0,0,13.3-gaze*s*1.2,16.7,0,0,pi*2)
+   c.clip()
+   c.fillStyle=cream;c.fillRect(-16,-18,32,36)
+   ellipse(gaze*4,-.5-air*2,8.1-2.3*air,10.9-3*air,'#08070a')
+   if(mad>.01){
+    c.save();c.scale(s,1);c.translate(0,-20+mad*18)
+    path('M-17 -28H17V-6Q0 0 -17 0Z',fur,outline,1.7);c.restore()
+   }
+  }
+  c.restore()
+ }
+ if(grin>.4)path('M-6 11 Q0 13 6 11 Q5 21 0 21 Q-5 21 -6 11Z','#57bfd1',outline,1)
+ else if(air>.44||i===0&&paw>.4)path('M-3 17L3 17L0 21Z','#54b7cd')
+ c.restore()
+ for(let s of [-1,1]){
+  c.save()
+  let raised=(s===-1||i===2)?paw:0
+  c.translate(s*(8+5*prone+8*raised),-24+11*prone)
+  c.rotate(-s*(air*1.18+raised*2.03+prone*.68))
+  let len=17-prone*10-air*4-tuck*5
+  let arm='M0 0 Q-1 7 0 '+len
+  stroke(arm,outline,15);stroke(arm,fur,11.7)
+  if(raised>.56){
+   ellipse(0,len,3.4,2.9,'#da927d')
+   for(let n=-1;n<=1;n++)ellipse(n*3,len+3.7-Math.abs(n),1.1,1.3,'#ffc8a1')
+  }
+  c.restore()
+ }
+ c.restore()
+}
+function motion(i,t){
+ if(t<=0||t>=ends[i])return null
+ const track=tracks[i],last=track[track.length-1]
+ let x=track[0][2],y=726,z=0,air=0,press=0,spin=0,gaze=Math.sin(t*3)*.4,turn=0
+ const mix=lift(t,0,ends[i],.23),rest=1-lift(t,.23,last[1]+.5,.34)
+ for(const [a,b,x0,y0,x1,y1,H,flip] of track){
+  if(t<a){press=Math.max(press,phase(t,a-.18,a));break}
+  if(t>=b){x=x1;y=y1;press=Math.max(press,Math.sin(pi*clamp((t-b)/.23)));continue}
+  const u=(t-a)/(b-a)
+  x=x0+(x1-x0)*u;y=y0+(y1-y0)*u
+  air=u*(1-u)*4;z=H*air;turn=Math.sign(x1-x0);gaze=turn*air
+  spin=flip*2*pi*phase(u,.07,.93)+turn*.25*air
+  press=1-phase(u,0,.17)
+  break
+ }
+ if(i===0&&innerWidth<=innerHeight)x+=26*clamp((y-726)/98)
+ const paw=i===0?lift(t,3.5,5.48)*(.73+.24*Math.cos(11*t)):i===1?lift(t,3.47,3.99):Math.max(rest*.91,lift(t,3.81,4.63)*(.83+.13*Math.sin(t*18)))
+ if(i===0&&t>3.3&&t<5.68)gaze=-.85
+ if(i===1&&t>3.42&&t<4.59)gaze=-.74
+ const scale=(.8+.18*clamp((y-726)/98))*(1+.06*air)
+ return {i,t,mix,x,y,z,air,press,spin,gaze,paw,rest,turn,scale}
+}
+function clearSpot({i,mix}){
+ const bounds=[376,446,539,634],left=bounds[i],width=bounds[i+1]-left
+ c.save();c.globalAlpha=mix
+ c.drawImage(shelf,left,650,width,79,left,650,width,79)
+ for(let n=1;n<=12;n++){
+   c.globalAlpha=mix*(1-n/13)
+   if(i===0)c.drawImage(shelf,left-n,659,1,70,left-n,659,1,70)
+   if(i===2)c.drawImage(shelf,left+width+n-1,650,1,79,left+width+n-1,650,1,79)
+   c.drawImage(shelf,left,650-n,width,1,left,650-n,width,1)
+ }
+ c.restore()
+}
+function paint({i,t,mix,x,y,z,air,press,spin,gaze,paw,rest,turn,scale}){
+ c.save();c.globalAlpha=mix
+ if(i===0&&t>3.33&&t<5.65)star(x-32+Math.sin(8*t)*6,y-45+10*Math.sin(t*11),10,lift(t,3.33,5.65))
+ if(i===1&&t>1.5&&t<5.45){
+  const u=(t-1.5)/3.95
+  c.save();c.translate(532+144*Math.sin(pi*u)-18*Math.cos(t*4),713+26*Math.sin(t*6)+29*Math.sin(u*pi))
+  const k=lift(t,1.5,5.45,.3);c.scale(k,k);c.rotate(t*2)
+  ellipse(0,0,12,12,fur);ellipse(0,0,8,8,cream);ellipse(0,0,5.5,5.5,fur)
+  ellipse(0,-10,4,1.6,cream);c.restore()
+ }
+ if(i===2&&air>.1)for(let j=1;j<5;j++)star(x-turn*18*j,y-z-28+j*6,7-j,air)
+ c.translate(x,y-z);c.scale(scale,scale)
+ pet(i,t,air,press,gaze,paw,spin,rest,turn);c.restore()
+ if(mix<1){for(let n=0;n<5;n++)star(x+34*Math.cos(n*1.26),y-34+30*Math.sin(n*1.26),9,Math.sin(pi*mix))}
+}
+function render(t){
+ c.setTransform(1.5,0,0,1.5,0,0);c.clearRect(0,0,1536,1024)
+ const active=starts.map((delay,i)=>motion(i,t-delay)).filter(Boolean)
+ active.forEach(clearSpot)
+ for(const {x,y,scale,air,mix} of active){
+  if(air>.1&&y>730&&y<802)continue
+  ellipse(x,y,(33-air*18)*scale,5*scale,'rgba(36,15,5,'+mix*.42*(1-air*.85)+')')
+ }
+ active.forEach(paint)
+}
+let frame=0,origin=0,auto=0
+function label(running){
+ let hint=running?'让小黑归位':'罗小黑 · 点击重播'
+ button.dataset.hint=hint;button.setAttribute('aria-label',hint)
+}
+function stop(){clearTimeout(auto);cancelAnimationFrame(frame);frame=0;stage.hidden=true;label(false)}
+function step(now){
+ const t=(now-origin)*.001
+ if(t>7.94||location.hash){stop();return}
+ render(t);frame=requestAnimationFrame(step)
+}
+async function start(){
+ if(location.hash)return
+ await ready
+ if(location.hash||frame)return
+ stop();label(true);stage.hidden=false;origin=performance.now();frame=requestAnimationFrame(step)
+}
+label(false)
+button.addEventListener('click',()=>frame?stop():start())
+window.addEventListener('hashchange',stop)
+const bg=new Image();bg.src='media/desk.png'
+if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ Promise.all([bg.decode(),ready]).then(()=>{if(!frame&&!location.hash)auto=setTimeout(start,500)}).catch(()=>{})
+}
+})()
+</script>
+</html>
